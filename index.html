@@ -483,6 +483,30 @@ button:disabled {opacity:.45;cursor:not-allowed}
 .old-price + .price{margin-top:4px;color:#047857}
 .card{position:relative}
 .offer-badge{position:absolute;top:14px;left:14px;z-index:1;padding:7px 12px;border-radius:6px;background:#047857;color:#fff;font-size:12px;font-weight:800;letter-spacing:.06em;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+
+.compare-choice{display:flex;align-items:center;gap:8px;margin:14px 0 0;cursor:pointer;color:#334155;font-size:14px}
+.compare-choice input{width:18px;height:18px;accent-color:#047857}
+.compare-choice:has(input:disabled){opacity:.55;cursor:default}
+.compare-bar{position:sticky;bottom:0;z-index:20;background:#fff;border-top:1px solid #cbd5e1;padding:12px 20px;box-shadow:0 -4px 20px #0f172a12}
+.compare-bar[hidden]{display:none}
+.compare-bar-inner{max-width:1400px;margin:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.compare-bar p{margin:0;flex:1;min-width:160px;font-size:14px}
+.compare-bar button,.compare-close{padding:10px 14px;border:1px solid #cbd5e1;border-radius:8px;cursor:pointer;font:inherit;background:white;color:#172033}
+.compare-bar .compare-open{background:#047857;color:white;border-color:#047857}
+.compare-bar button:disabled{opacity:.5;cursor:default}
+#comparador{width:min(800px,calc(100% - 24px));max-height:90dvh;box-sizing:border-box;border:0;border-radius:16px;padding:20px;color:#172033}
+#comparador::backdrop{background:#0f172a99}
+.compare-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+.compare-heading h2{margin:0;font-size:22px}
+.compare-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+.compare-table th,.compare-table td{padding:12px;vertical-align:top;text-align:left;overflow-wrap:anywhere;border-bottom:1px solid #e2e8f0}
+.compare-table thead th{width:50%;font-size:16px}
+.compare-table .compare-label{text-align:center;background:#f1f5f9;color:#475569;font-size:12px;padding:7px;font-weight:600}
+.compare-table td+td,.compare-table th+th{border-left:1px solid #e2e8f0}
+.compare-table strong{color:#047857;font-size:20px}
+.compare-table del{display:block;color:#64748b;font-size:13px;margin-bottom:5px}
+.compare-table .btn{width:100%;white-space:normal}
+@media(max-width:500px){#comparador{padding:12px}.compare-table th,.compare-table td{padding:10px 7px}.compare-heading h2{font-size:18px}}
 </style>
 </head>
 
@@ -537,7 +561,18 @@ button:disabled {opacity:.45;cursor:not-allowed}
 🛒 <span id="contador">0</span>
 </button>
 
-<main><div class="catalog-heading"><div><span class="eyebrow">CATÁLOGO DIGITAL</span><h1>Encuentra tu próximo equipo</h1><p>Explora los modelos y consulta sus características antes de elegir.</p></div><span id="resultados" role="status"></span></div><div class="container" id="productos"></div></main><div id="notificacion" role="status" class="toast"></div>
+<main><div class="catalog-heading"><div><span class="eyebrow">CATÁLOGO DIGITAL</span><h1>Encuentra tu próximo equipo</h1><p>Explora los modelos y consulta sus características antes de elegir.</p></div><span id="resultados" role="status"></span></div><div class="container" id="productos"></div></main>
+<section class="compare-bar" id="compareBar" aria-label="Equipos seleccionados para comparar" hidden>
+ <div class="compare-bar-inner">
+  <p id="compareStatus" role="status" aria-live="polite"></p>
+  <button type="button" class="compare-open" id="compareOpen" disabled>Comparar 2 equipos</button>
+  <button type="button" id="compareClear">Limpiar selección</button>
+ </div>
+</section>
+<dialog id="comparador" aria-labelledby="compareTitle">
+ <div class="compare-heading"><h2 id="compareTitle">Comparar equipos</h2><button type="button" class="compare-close" id="compareClose">Cerrar</button></div>
+ <div id="compareContent"></div>
+</dialog><div id="notificacion" role="status" class="toast"></div>
 
 <dialog class="panel" id="panel" aria-labelledby="tituloPedido"><div class="panel-heading"><h2 id="tituloPedido">Tu pedido</h2><button class="close-panel" onclick="cerrarPanel()" aria-label="Cerrar pedido">×</button></div>
 <div id="lista"></div>
@@ -5788,6 +5823,7 @@ const vendedores = [
 // 4. FUNCIONAMIENTO DEL CATÁLOGO.
 // Para cambiar precios o características, edita los productos de arriba.
 
+const comparison = new Set();
 let cart={},noticeTimer;
 const $=id=>document.getElementById(id);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -5806,7 +5842,7 @@ function mostrar(){
  $('productos').innerHTML=lista.map(p=>{
   const featured=p.specs.filter(s=>['Memoria RAM','Almacenamiento'].includes(s[0]));
   const specs=p.specs.length?`<details class="specifications"><summary>Ver especificaciones<span class="sr-only"> de ${esc(p.name)}</span></summary><dl class="spec-list">${p.specs.map(([k,v])=>`<div class="spec-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></details>`:'<p class="spec-pending">Consulta las características con un vendedor.</p>';
-  return `<article class="card" data-id="${p.id}">${hasOffer(p)?'<span class="offer-badge">OFERTA</span>':''}<div class="product-image"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" data-product="${p.id}"></div><p class="product-brand">${esc(p.name.split(' ')[0])}</p><h2 class="product-name">${esc(p.name)}</h2><div class="highlights">${featured.map(([k,v])=>`<span>${k==='Memoria RAM'?'RAM':'Memoria'} ${esc(v)}</span>`).join('')}</div>${hasOffer(p)?`<p class="old-price"><span class="sr-only">Precio habitual </span><del>Bs ${money(p.price)}</del></p>`:""}<p class="price"><span class="sr-only">${hasOffer(p)?"Precio de oferta ":"Precio "}</span><small>Bs</small> ${formatBs(priceBs(p))}</p>${specs}<button class="btn" data-add="${p.id}">Agregar al pedido</button><button class="btn buy" data-buy="${p.id}">Comprar por WhatsApp</button></article>`;
+  return `<article class="card" data-id="${p.id}">${hasOffer(p)?'<span class="offer-badge">OFERTA</span>':''}<div class="product-image"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" data-product="${p.id}"></div><p class="product-brand">${esc(p.name.split(' ')[0])}</p><h2 class="product-name">${esc(p.name)}</h2><div class="highlights">${featured.map(([k,v])=>`<span>${k==='Memoria RAM'?'RAM':'Memoria'} ${esc(v)}</span>`).join('')}</div>${hasOffer(p)?`<p class="old-price"><span class="sr-only">Precio habitual </span><del>Bs ${money(p.price)}</del></p>`:""}<p class="price"><span class="sr-only">${hasOffer(p)?"Precio de oferta ":"Precio "}</span><small>Bs</small> ${formatBs(priceBs(p))}</p>${specs}<button class="btn" data-add="${p.id}">Agregar al pedido</button><button class="btn buy" data-buy="${p.id}">Comprar por WhatsApp</button>${['Celular','Tablet'].includes(p.tipo) ? `<label class="compare-choice"><input type="checkbox" data-compare="${p.id}" ${comparison.has(p.id)?'checked':''} ${comparison.size===2&&!comparison.has(p.id)?'disabled':''} aria-label="Comparar ${esc(p.name)}">Comparar</label>` : ''}</article>`;
  }).join('')||'<div class="empty-state">No encontramos equipos con esos filtros.<button onclick="limpiarFiltros()">Ver todos los equipos</button></div>';
  $('productos').querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>{
    const p=productoPorId.get(Number(Number(img.dataset.product)));
@@ -5892,6 +5928,66 @@ document.addEventListener('keydown', function(e) {
 });
 $('panel').addEventListener('click',e=>{if(e.target===$('panel')){const r=$('panel').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)cerrarPanel();}});
 try{const saved=JSON.parse(localStorage.getItem('smartgsm-pedido-v2')||'{}');for(const [id,q] of Object.entries(saved)){if(productoPorId.get(Number(id))&&!productoPorId.get(Number(id)).soldOut&&Number.isSafeInteger(q)&&q>0&&q<10000)cart[id]=q;}}catch{}
+
+function updateComparison() {
+ const selected = [...comparison].map(id => productoPorId.get(id));
+ $('compareBar').hidden = selected.length === 0;
+ $('compareStatus').textContent = selected.length === 1
+  ? selected[0].name + ' · Elige un segundo equipo'
+  : selected.map(p => p.name).join(' / ');
+ $('compareOpen').disabled = selected.length !== 2;
+ document.querySelectorAll('[data-compare]').forEach(input => {
+  const id = Number(input.dataset.compare);
+  input.checked = comparison.has(id);
+  input.disabled = comparison.size === 2 && !comparison.has(id);
+ });
+}
+function selectComparison(id, selected) {
+ const product = productoPorId.get(id);
+ if (!product || product.soldOut || !['Celular','Tablet'].includes(product.tipo)) return;
+ if (selected && comparison.size < 2) comparison.add(id);
+ if (!selected) comparison.delete(id);
+ updateComparison();
+}
+$('productos').addEventListener('change', event => {
+ const input = event.target.closest('[data-compare]');
+ if (input) selectComparison(Number(input.dataset.compare), input.checked);
+});
+$('compareClear').addEventListener('click', () => {
+ comparison.clear();
+ updateComparison();
+});
+function comparisonMarkup() {
+ const selected = [...comparison].map(id => productoPorId.get(id));
+ if (selected.length !== 2) return '';
+ const specs = selected.map(p => new Map(p.specs.map(([label,value]) =>
+  [label === 'Otras características' ? 'Otros' : label, value])));
+ const labels = [...new Set(specs.flatMap(map => [...map.keys()]))];
+ const row = (label, values) => '<tr><th colspan="2" class="compare-label" scope="rowgroup">' + esc(label) +
+  '</th></tr><tr>' + values.map(value => '<td>' + value + '</td>').join('') + '</tr>';
+ return '<table class="compare-table"><thead><tr>' +
+  selected.map(p => '<th scope="col">' + esc(p.name) + '</th>').join('') +
+  '</tr></thead><tbody>' +
+  row('Precio', selected.map(p => (hasOffer(p) ? '<del>Bs ' + money(p.price) + '</del>' : '') +
+   '<strong>Bs ' + formatBs(priceBs(p)) + '</strong>' + (hasOffer(p) ? '<br>Oferta' : ''))) +
+  labels.map(label => row(label, specs.map(map => esc(map.get(label) || 'No especificado')))).join('') +
+  row('Pedido', selected.map(p => '<button type="button" class="btn" data-compare-buy="' + p.id + '">Agregar al pedido</button>')) +
+  '</tbody></table>';
+}
+$('compareOpen').addEventListener('click', () => {
+ if (comparison.size !== 2) return;
+ $('compareContent').innerHTML = comparisonMarkup();
+ $('comparador').showModal();
+});
+$('compareClose').addEventListener('click', () => $('comparador').close());
+$('comparador').addEventListener('close', () => $('compareOpen').focus());
+$('compareContent').addEventListener('click', event => {
+ const button = event.target.closest('[data-compare-buy]');
+ if (!button) return;
+ add(Number(button.dataset.compareBuy));
+ button.textContent = 'Agregado al pedido';
+});
+
 renderVendedores();mostrar();render();
 
 </script>
