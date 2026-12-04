@@ -587,6 +587,26 @@ h1{color:var(--pine-dark)}
  .christmas-ornament{left:18%;height:33%}
  .christmas-ornament + .christmas-ornament{display:none}
 }
+
+.outlet{max-width:1320px;margin:0 auto 28px;padding:0 20px}
+.outlet-inner{background:#fffdf8;border:1px solid var(--line);border-radius:20px;padding:clamp(14px,3vw,26px)}
+.outlet-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.outlet-heading h2{margin:0;color:var(--pine-dark);font-size:clamp(22px,3vw,32px)}
+.outlet-controls{display:flex;gap:6px;flex-shrink:0}
+.outlet-controls button{border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--pine-dark);width:42px;height:42px;font-size:20px;cursor:pointer}
+.outlet-controls button:disabled{opacity:.4;cursor:default}
+.outlet-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/4);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:3px 2px 10px}
+.outlet-card{scroll-snap-align:start;min-width:0;display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.outlet-card .product-image{height:112px;min-height:0;background-color:#f7f3e9;border-radius:8px}
+.outlet-card .product-image img{width:100%;height:100%;object-fit:contain}
+.outlet-card h3{margin:0;font-size:16px;line-height:1.25;color:var(--pine-dark);overflow-wrap:anywhere;flex:1}
+.outlet-card .outlet-price{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 9px}
+.outlet-price del{color:var(--muted);font-size:13px}
+.outlet-price strong{color:var(--wine);font-size:19px}
+.outlet-card .buy{margin:0}
+@media(max-width:950px){.outlet-track{grid-auto-columns:calc((100% - 32px)/3)}}
+@media(max-width:680px){.outlet{padding:0 16px}.outlet-track{grid-auto-columns:min(77%,250px);gap:10px}}
+@media(prefers-reduced-motion:reduce){.outlet-track{scroll-behavior:auto}}
 </style>
 </head>
 
@@ -654,6 +674,18 @@ h1{color:var(--pine-dark)}
     </section>
     <span id="resultados" role="status"></span>
   </div>
+  <section class="outlet" id="outlet" aria-labelledby="outlet-title" hidden>
+    <div class="outlet-inner">
+      <div class="outlet-heading">
+        <h2 id="outlet-title">Outlet Navideño</h2>
+        <div class="outlet-controls">
+          <button type="button" id="outlet-prev" aria-label="Ver ofertas anteriores" aria-controls="outlet-track">←</button>
+          <button type="button" id="outlet-next" aria-label="Ver más ofertas" aria-controls="outlet-track">→</button>
+        </div>
+      </div>
+      <div id="outlet-track" class="outlet-track" tabindex="0" role="region" aria-label="Equipos en oferta"></div>
+    </div>
+  </section>
   <div class="container" id="productos"></div>
 </main>
 <section class="compare-bar" id="compareBar" aria-label="Equipos seleccionados para comparar" hidden>
@@ -1006,7 +1038,8 @@ const productos = [
       ]
     ],
     "sourceRow": 13,
-    "tipo": "Celular"
+    "tipo": "Celular",
+    "offerUsd": 1220
   },
   {
     "id": 4,
@@ -1228,7 +1261,7 @@ const productos = [
   {
     "id": 29,
     "name": "Honor 600 5G 8/256",
-    "price": 489,
+    "price": 500,
     "soldOut": false,
     "image": "img/6005g8256.png",
     "fallback": "img-respaldo/3d8daf04a81dc06c.png",
@@ -1267,12 +1300,13 @@ const productos = [
       ]
     ],
     "sourceRow": 21,
-    "tipo": "Celular"
+    "tipo": "Celular",
+    "offerUsd": 460
   },
   {
     "id": 30,
     "name": "Honor 600 5G 8/512",
-    "price": 499,
+    "price": 520,
     "soldOut": false,
     "image": "img/6005g8512.png",
     "fallback": "img-respaldo/ba85126c04032b0f.jpg",
@@ -1311,12 +1345,13 @@ const productos = [
       ]
     ],
     "sourceRow": 22,
-    "tipo": "Celular"
+    "tipo": "Celular",
+    "offerUsd": 480
   },
   {
     "id": 31,
     "name": "Honor 600 5G 12/512",
-    "price": 530,
+    "price": 540,
     "soldOut": false,
     "image": "img/6005g12512.png",
     "fallback": "img-respaldo/541eb29ff41812de.jpg",
@@ -1355,7 +1390,8 @@ const productos = [
       ]
     ],
     "sourceRow": 20,
-    "tipo": "Celular"
+    "tipo": "Celular",
+    "offerUsd": 520
   },
   {
     "id": 33,
@@ -2778,7 +2814,7 @@ const productos = [
   {
     "id": 46,
     "name": "Realme P4 Power 8/256",
-    "price": 399,
+    "price": 427,
     "soldOut": false,
     "image": "img/realmep4power5g.png",
     "fallback": "img-respaldo/4619ca02487456d2.jpg",
@@ -2817,12 +2853,13 @@ const productos = [
       ]
     ],
     "sourceRow": 56,
-    "tipo": "Celular"
+    "tipo": "Celular",
+    "offerUsd": 397.5
   },
   {
     "id": 45,
     "name": "Realme P4 Power 12/512",
-    "price": 454,
+    "price": 483,
     "soldOut": false,
     "image": "img/realmep4power5g.png",
     "fallback": "img-respaldo/6d65d42fe4cfe723.jpg",
@@ -2861,7 +2898,8 @@ const productos = [
       ]
     ],
     "sourceRow": 55,
-    "tipo": "Celular"
+    "tipo": "Celular",
+    "offerUsd": 452.5
   },
   {
     "id": 47,
@@ -3209,7 +3247,8 @@ const productos = [
       ]
     ],
     "sourceRow": 65,
-    "tipo": "Celular"
+    "tipo": "Celular",
+    "offerUsd": 1085
   },
   {
     "id": 113,
@@ -4813,7 +4852,8 @@ const productos = [
       ]
     ],
     "sourceRow": 102,
-    "tipo": "Celular"
+    "tipo": "Celular",
+    "offerUsd": 420
   },
   {
     "id": 80,
@@ -5901,7 +5941,7 @@ const productos = [
 productos.sort((a, b) => a.name.localeCompare(b.name, 'es', { numeric: true, sensitivity: 'base' }));
 // El carrito busca por identificador y no depende de la posición en la lista.
 const productoPorId = new Map(productos.map(p => [p.id, p]));
-const cambio=12;
+const cambio=12.05;
 // 3. VENDEDORES: número internacional, sin espacios ni signo +.
 const vendedores = [
   { nombre: "Judith", numero: "59165391339" },
@@ -6079,7 +6119,35 @@ $('compareContent').addEventListener('click', event => {
  button.textContent = 'Agregado al pedido';
 });
 
-renderVendedores();mostrar();render();
+function iniciarOutlet(){
+ const ofertas=productos.filter(p=>!p.soldOut&&hasOffer(p));
+ if(!ofertas.length)return;
+ const outlet=$('outlet'), track=$('outlet-track'), prev=$('outlet-prev'), next=$('outlet-next');
+ track.innerHTML=ofertas.map(p=>`<article class="outlet-card">
+  <div class="product-image"><img src="${esc(p.image)}" data-product="${p.id}" alt="" loading="lazy"></div>
+  <h3>${esc(p.name)}</h3>
+  <p class="outlet-price"><del aria-label="Precio habitual: Bs ${money(p.price)}">Bs ${money(p.price)}</del><strong aria-label="Precio de oferta: Bs ${formatBs(priceBs(p))}">Bs ${formatBs(priceBs(p))}</strong></p>
+  <button type="button" class="btn buy" data-outlet-buy="${p.id}" aria-label="Comprar ${esc(p.name)} por WhatsApp">Comprar por WhatsApp</button>
+ </article>`).join('');
+ track.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>{
+  const fallback=productoPorId.get(Number(img.dataset.product)).fallback;
+  if(fallback&&!img.dataset.fallback){img.dataset.fallback='1';img.src=fallback;return;}
+  img.hidden=true;
+ }));
+ track.querySelectorAll('[data-outlet-buy]').forEach(button=>button.addEventListener('click',()=>comprar(Number(button.dataset.outletBuy))));
+ const mover=direction=>track.scrollBy({left:direction*(track.children[1]?.offsetLeft-track.children[0].offsetLeft||track.clientWidth)});
+ const actualizarControles=()=>{
+  prev.disabled=track.scrollLeft<=1;
+  next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-1;
+ };
+ prev.addEventListener('click',()=>mover(-1));
+ next.addEventListener('click',()=>mover(1));
+ track.addEventListener('scroll',actualizarControles,{passive:true});
+ outlet.hidden=false;
+ new ResizeObserver(actualizarControles).observe(track);
+ actualizarControles();
+}
+renderVendedores();mostrar();render();iniciarOutlet();
 
 </script>
 
