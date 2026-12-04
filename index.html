@@ -607,6 +607,14 @@ h1{color:var(--pine-dark)}
 @media(max-width:950px){.outlet-track{grid-auto-columns:calc((100% - 32px)/3)}}
 @media(max-width:680px){.outlet{padding:0 16px}.outlet-track{grid-auto-columns:min(77%,250px);gap:10px}}
 @media(prefers-reduced-motion:reduce){.outlet-track{scroll-behavior:auto}}
+
+#productos{display:block}
+.grupo-marca + .grupo-marca{margin-top:34px}
+.encabezado-marca{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding:0 0 12px;margin:0 0 18px}
+.encabezado-marca h2{margin:0;font-size:clamp(21px,3vw,27px);color:var(--pine-dark)}
+.encabezado-marca span{font-size:14px;color:var(--muted)}
+.productos-marca{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));align-items:start;gap:20px}
+@media(max-width:600px){.productos-marca{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 
@@ -5972,11 +5980,22 @@ function mostrar(){
  const query=norm($('buscador').value.trim());
  const lista=productos.filter(p=>!p.soldOut&&(!$('marca').value||p.name.split(' ')[0]===$('marca').value)&&(!$('tipo').value||p.tipo===$('tipo').value)&&norm(p.name).includes(query));
  $('resultados').textContent=`${lista.length} ${lista.length===1?'equipo disponible':'equipos disponibles'}`;
- $('productos').innerHTML=lista.map(p=>{
+ const grupos=new Map();
+ for(const producto of lista){
+  const marca=producto.name.split(' ')[0];
+  if(!grupos.has(marca))grupos.set(marca,[]);
+  grupos.get(marca).push(producto);
+ }
+ const tarjeta=p=>{
   const featured=p.specs.filter(s=>['Memoria RAM','Almacenamiento'].includes(s[0]));
   const specs=p.specs.length?`<details class="specifications"><summary>Ver especificaciones<span class="sr-only"> de ${esc(p.name)}</span></summary><dl class="spec-list">${p.specs.map(([k,v])=>`<div class="spec-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></details>`:'<p class="spec-pending">Consulta las características con un vendedor.</p>';
-  return `<article class="card" data-id="${p.id}">${hasOffer(p)?'<span class="offer-badge">Oferta navideña</span>':''}<div class="product-image"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" data-product="${p.id}"></div><p class="product-brand">${esc(p.name.split(' ')[0])}</p><h2 class="product-name">${esc(p.name)}</h2><div class="highlights">${featured.map(([k,v])=>`<span>${k==='Memoria RAM'?'RAM':'Memoria'} ${esc(v)}</span>`).join('')}</div>${hasOffer(p)?`<p class="old-price"><span class="sr-only">Precio habitual </span><del>Bs ${money(p.price)}</del></p>`:""}<p class="price"><span class="sr-only">${hasOffer(p)?"Precio de oferta ":"Precio "}</span><small>Bs</small> ${formatBs(priceBs(p))}</p>${specs}<button class="btn" data-add="${p.id}">Agregar al pedido</button><button class="btn buy" data-buy="${p.id}">Comprar por WhatsApp</button>${['Celular','Tablet'].includes(p.tipo) ? `<label class="compare-choice"><input type="checkbox" data-compare="${p.id}" ${comparison.has(p.id)?'checked':''} ${comparison.size===2&&!comparison.has(p.id)?'disabled':''} aria-label="Comparar ${esc(p.name)}">Comparar</label>` : ''}</article>`;
- }).join('')||'<div class="empty-state">No encontramos equipos con esos filtros.<button onclick="limpiarFiltros()">Ver todos los equipos</button></div>';
+  return `<article class="card" data-id="${p.id}">${hasOffer(p)?'<span class="offer-badge">Oferta navideña</span>':''}<div class="product-image"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" data-product="${p.id}"></div><p class="product-brand">${esc(p.name.split(' ')[0])}</p><h3 class="product-name">${esc(p.name)}</h3><div class="highlights">${featured.map(([k,v])=>`<span>${k==='Memoria RAM'?'RAM':'Memoria'} ${esc(v)}</span>`).join('')}</div>${hasOffer(p)?`<p class="old-price"><span class="sr-only">Precio habitual </span><del>Bs ${money(p.price)}</del></p>`:""}<p class="price"><span class="sr-only">${hasOffer(p)?"Precio de oferta ":"Precio "}</span><small>Bs</small> ${formatBs(priceBs(p))}</p>${specs}<button class="btn" data-add="${p.id}">Agregar al pedido</button><button class="btn buy" data-buy="${p.id}">Comprar por WhatsApp</button>${['Celular','Tablet'].includes(p.tipo) ? `<label class="compare-choice"><input type="checkbox" data-compare="${p.id}" ${comparison.has(p.id)?'checked':''} ${comparison.size===2&&!comparison.has(p.id)?'disabled':''} aria-label="Comparar ${esc(p.name)}">Comparar</label>` : ''}</article>`;
+ };
+ $('productos').innerHTML=Array.from(grupos,([marca,equipos],i)=>
+  `<section class="grupo-marca" aria-labelledby="grupo-marca-${i}">
+   <div class="encabezado-marca"><h2 id="grupo-marca-${i}">${esc(marca)}</h2><span>${equipos.length} ${equipos.length===1?'equipo':'equipos'}</span></div>
+   <div class="productos-marca">${equipos.map(tarjeta).join('')}</div>
+  </section>`).join('')||'<div class="empty-state">No encontramos equipos con esos filtros.<button onclick="limpiarFiltros()">Ver todos los equipos</button></div>';
  $('productos').querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>{
    const p=productoPorId.get(Number(Number(img.dataset.product)));
    if(p.fallback&&!img.dataset.fallback){img.dataset.fallback='1';img.src=p.fallback;return;}
