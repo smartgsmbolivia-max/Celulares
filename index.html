@@ -746,7 +746,7 @@ const productos = [
   },
   {
     "id": 1,
-    "name": "Apple  15 128GB",
+    "name": "Apple Iphone 15 128GB",
     "price": 627,
     "soldOut": true,
     "image": "img/iphone15.jpg",
@@ -967,7 +967,7 @@ const productos = [
   {
     "id": 5,
     "name": "Apple Iphone 17 Pro Max 256GB",
-    "price": 1240,
+    "price": 1250,
     "soldOut": false,
     "image": "img/iphone17promax.png",
     "fallback": "img-respaldo/7137da49a4b1a653.jpg",
@@ -1095,7 +1095,7 @@ const productos = [
     ],
     "sourceRow": 15,
     "tipo": "Celular",
-    "offerBs": 17640
+    "offerUsd": 1470
   },
   {
     "id": 125,
@@ -5901,15 +5901,13 @@ const productos = [
 productos.sort((a, b) => a.name.localeCompare(b.name, 'es', { numeric: true, sensitivity: 'base' }));
 // El carrito busca por identificador y no depende de la posición en la lista.
 const productoPorId = new Map(productos.map(p => [p.id, p]));
-const cambio=12.05;
+const cambio=12;
 // 3. VENDEDORES: número internacional, sin espacios ni signo +.
 const vendedores = [
-  { nombre: "Judith Guillén", numero: "59160395920" },
-  { nombre: "Fabiola Gonzales", numero: "59169484826" },
-  { nombre: "Jhamila Mercado", numero: "59165391540" },
-  { nombre: "Elmer Condori", numero: "59160751226" },
-  { nombre: "Viviana Villarroel", numero: "59160702613" },
-  { nombre: "Janeth Flores", numero: "59165390731" },
+  { nombre: "Judith", numero: "59165391339" },
+  { nombre: "Fabiola", numero: "59169484826" },
+  { nombre: "Jhamila", numero: "59165391540" },
+  { nombre: "Elmer", numero: "59160751226" },
   { nombre: "Supervisor", numero: "59170341190" }
 ];
 
@@ -5922,8 +5920,8 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=v=>Math.round(v*cambio).toLocaleString('es-BO');
 const formatBs=v=>Math.round(v).toLocaleString('es-BO');
-const hasOffer=p=>Number.isFinite(p.offerBs)&&p.offerBs>0&&p.offerBs<Math.round(p.price*cambio);
-const priceBs=p=>hasOffer(p)?p.offerBs:Math.round(p.price*cambio);
+const hasOffer=p=>Number.isFinite(p.offerUsd)&&p.offerUsd>0&&Math.round(p.offerUsd*cambio)<Math.round(p.price*cambio);
+const priceBs=p=>Math.round((hasOffer(p)?p.offerUsd:p.price)*cambio);
 const norm=v=>v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function notify(text){$('notificacion').textContent=text;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notificacion').textContent='',2800);}
 
