@@ -3256,7 +3256,7 @@ const productos = [
     ],
     "sourceRow": 65,
     "tipo": "Celular",
-    "offerUsd": 0
+    "offerUsd": 1085
   },
   {
     "id": 113,
@@ -6026,6 +6026,7 @@ function notify(text){$('notificacion').textContent=text;clearTimeout(noticeTime
 // Dibuja los productos disponibles, sus imágenes y fichas técnicas.
 function mostrar(){
  const query=norm($('buscador').value.trim());
+ $('outlet').hidden=Boolean(query)||!$('outlet-track').childElementCount;
  const lista=productos.filter(p=>!p.soldOut&&(!$('marca').value||p.name.split(' ')[0]===$('marca').value)&&(!$('tipo').value||p.tipo===$('tipo').value)&&norm(p.name).includes(query));
  $('resultados').textContent=`${lista.length} ${lista.length===1?'equipo disponible':'equipos disponibles'}`;
  const grupos=new Map();
@@ -6212,11 +6213,10 @@ function iniciarOutlet(){
  prev.addEventListener('click',()=>mover(-1));
  next.addEventListener('click',()=>mover(1));
  track.addEventListener('scroll',actualizarControles,{passive:true});
- outlet.hidden=false;
  new ResizeObserver(actualizarControles).observe(track);
  actualizarControles();
 }
-renderVendedores();mostrar();render();iniciarOutlet();
+renderVendedores();iniciarOutlet();mostrar();render();
 
 </script>
 
