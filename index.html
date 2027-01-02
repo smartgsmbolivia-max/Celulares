@@ -586,14 +586,13 @@ header{background:linear-gradient(110deg,#031326,#0b2b4f);border-bottom-color:va
 .card:hover{border-color:#d2a25b}
 .catalog-heading{align-items:stretch;flex-direction:column;gap:10px}
 .year-banner{overflow:hidden;border-radius:20px;background:#031326;box-shadow:0 10px 24px #0313261a}
-.year-banner img{width:100%;height:auto;display:block}
-.year-banner h1{display:none}
+.year-banner img{width:100%;height:auto;display:block;aspect-ratio:2034/773;object-fit:contain}
+
+.year-banner{width:100%;min-width:0}
 .catalog-heading #resultados{align-self:flex-end}
 @media(max-width:600px){
  .catalog-heading{display:flex}
- .year-banner{display:flex;align-items:center;min-height:160px}
- .year-banner h1{display:block;color:#fff8ed;font:italic 600 clamp(20px,5.5vw,30px)/1.1 Georgia,serif;padding:15px;flex:1;margin:0}
- .year-banner img{width:51%;height:160px;object-fit:cover;object-position:right center}
+ 
 }
 .outlet{max-width:1320px;margin:0 auto 28px;padding:0 20px}
 .outlet-inner{background:#fffdf8;border:1px solid var(--line);border-radius:20px;padding:clamp(14px,3vw,26px)}
@@ -700,7 +699,7 @@ header{background:linear-gradient(110deg,#031326,#0b2b4f);border-bottom-color:va
 
 <main>
   <div class="catalog-heading">
-    <section class="year-banner" aria-labelledby="catalog-title"><h1 id="catalog-title">Un nuevo año. Nuevas posibilidades.</h1><img src="img/portada-smart-2027.png" alt="Smart GSM. Descubre la tecnología que te acompañará este 2027." fetchpriority="high"></section>
+    <section class="year-banner" aria-label="Smart GSM 2027"><img src="img/portada-smart-2027.png?v=29" alt="Smart GSM. Un nuevo año. Nuevas posibilidades. Descubre la tecnología que te acompañará este 2027." width="2034" height="773" fetchpriority="high"></section>
     <span id="resultados" role="status"></span>
   </div>
   <section class="outlet" id="outlet" aria-labelledby="outlet-title" hidden>
