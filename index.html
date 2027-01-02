@@ -508,7 +508,7 @@ button:disabled {opacity:.45;cursor:not-allowed}
 .compare-table .btn{width:100%;white-space:normal}
 @media(max-width:500px){#comparador{padding:12px}.compare-table th,.compare-table td{padding:10px 7px}.compare-heading h2{font-size:18px}}
 
-/* Paleta navideña: verde abeto, borgoña, oro y marfil. */
+/* Colores del catálogo */
 :root{--pine:#123e32;--pine-dark:#092b23;--wine:#841f37;--gold:#d8b66a;--ivory:#faf7f0;--ink:#26372f;--muted:#68685e;--line:#e2d9c5}
 body{background:radial-gradient(ellipse at top right,#e9deca88,transparent 48%),var(--ivory);color:var(--ink)}
 .barra-superior{background:#65192c;color:#fff5df;border-bottom:1px solid #ac7c43}
@@ -567,27 +567,34 @@ h1{color:var(--pine-dark)}
 .empty-state{border-color:var(--line);color:var(--muted)}
 .empty-state button{background:#ece4d2;color:var(--pine)}
 
-/* Campaña de Navidad */
+
+/* Inicio de año */
+
+:root{--pine:#10365d;--pine-dark:#031326;--wine:#0b3156;--gold:#dfb770;--ivory:#f3f6fa;--ink:#122236;--muted:#526174;--line:#d3dce7}
+body{background:var(--ivory)}
+.barra-superior{background:#020e1e;color:#fff7e9;border-color:#ad854a}
+header{background:linear-gradient(110deg,#031326,#0b2b4f);border-bottom-color:var(--gold)}
+#filtros button{color:#ffe6b9}
+.offer-badge{background:linear-gradient(120deg,#ffe7b7,#d5a25b);color:#281e10;border-color:#c39552}
+.outlet-card .product-image,.highlights span,.item,.specifications,.close-panel,.controls button,.empty-state button,.compare-table .compare-label{background:#eef3f9;color:#193451}
+.outlet-price strong,.old-price + .price,.compare-table strong,.product-brand{color:#885315}
+.buy,.footer-carrito .whatsapp,#abrirCarrito{background:#0b3156;border-color:#0b3156}
+.buy:hover{background:#051b34}
+.outlet-inner,#comparador,.panel,.compare-bar,#filtros select,#filtros input[type=number],.search input,.compare-bar button,.compare-close{background:#fff}
+.footer-info h3,.footer-link:hover{color:#f4d59c}
+.footer-info p,.footer-link,.footer-copy{color:#e0e9f5}
+.card:hover{border-color:#d2a25b}
 .catalog-heading{align-items:stretch;flex-direction:column;gap:10px}
-.christmas-banner{position:relative;isolation:isolate;overflow:hidden;border:1px solid #ad8b4e;border-radius:22px;padding:clamp(24px,5vw,60px);padding-right:29%;background:radial-gradient(ellipse at 85% 5%,#3b6650,transparent 53%),linear-gradient(115deg,#092b23,#174a3b);box-shadow:0 12px 28px #092b231c}
-.christmas-banner .eyebrow{color:#f0ce83}
-.christmas-banner h1{color:#fff9e9;font-size:clamp(30px,4.6vw,59px);line-height:1.04;margin:8px 0 12px;max-width:16ch}
-.christmas-banner p{color:#f3e6ca;max-width:47ch}
-.christmas-ornaments{position:absolute;pointer-events:none;inset:0 0 0 auto;width:32%;color:#f0d396;background:radial-gradient(circle at 17% 20%,#ffe2a6 1px,transparent 4px),radial-gradient(circle at 74% 67%,#ffe2a6 1px,transparent 4px),radial-gradient(circle at 88% 36%,#ffe2a6 1px,transparent 5px),radial-gradient(circle at 33% 85%,#ffe2a6 1px,transparent 4px)}
-.christmas-ornament{position:absolute;top:0;left:35%;width:clamp(40px,6.5vw,95px);height:44%;background:linear-gradient(#e9ca83,#a78443) top center/1px 100% no-repeat}
-.christmas-ornament::after{content:'';position:absolute;top:100%;width:100%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 26%,#fcedb5,#c29b50 50%,#73562e 86%);border:1px solid #f3d28b;box-shadow:0 10px 22px #071b1577}
-.christmas-ornament + .christmas-ornament{left:67%;height:23%;width:clamp(30px,4.5vw,65px)}
-.christmas-ornament + .christmas-ornament::after{background:radial-gradient(circle at 34% 26%,#c86770,#841f37 54%,#481221 88%)}
+.year-banner{overflow:hidden;border-radius:20px;background:#031326;box-shadow:0 10px 24px #0313261a}
+.year-banner img{width:100%;height:auto;display:block}
+.year-banner h1{display:none}
 .catalog-heading #resultados{align-self:flex-end}
 @media(max-width:600px){
  .catalog-heading{display:flex}
- .christmas-banner{padding:22px 18px}
- .christmas-banner h1,.christmas-banner p{max-width:82%}
- .christmas-ornaments{width:22%}
- .christmas-ornament{left:18%;height:33%}
- .christmas-ornament + .christmas-ornament{display:none}
+ .year-banner{display:flex;align-items:center;min-height:160px}
+ .year-banner h1{display:block;color:#fff8ed;font:italic 600 clamp(20px,5.5vw,30px)/1.1 Georgia,serif;padding:15px;flex:1;margin:0}
+ .year-banner img{width:51%;height:160px;object-fit:cover;object-position:right center}
 }
-
 .outlet{max-width:1320px;margin:0 auto 28px;padding:0 20px}
 .outlet-inner{background:#fffdf8;border:1px solid var(--line);border-radius:20px;padding:clamp(14px,3vw,26px)}
 .outlet-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
@@ -618,6 +625,11 @@ h1{color:var(--pine-dark)}
 
 #filtros input[type="number"]{box-sizing:border-box;width:8rem;min-height:38px;padding:5px 9px;border:1px solid #c7ac72;border-radius:8px;background:#fffdf8;color:var(--pine-dark);font:inherit}
 @media(max-width:600px){#filtros input[type="number"]{width:7rem}}
+
+/* Logo dorado de la cabecera */
+.logo img{
+  filter:url(#oro-smart) drop-shadow(0 2px 2px #010914aa);
+}
 </style>
 </head>
 
@@ -643,7 +655,7 @@ h1{color:var(--pine-dark)}
 
     <div class="barra-superior-item">
       <a href="https://wa.me/59170341190" target="_blank">
-        💬 Consulta si llega antes de Navidad
+        💬 Consulta disponibilidad por WhatsApp
       </a>
     </div>
 
@@ -653,6 +665,17 @@ h1{color:var(--pine-dark)}
   
 <header>
 <div class="topbar">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <filter id="oro-smart" color-interpolation-filters="sRGB">
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0.24 0.43 0.67 0.84 0.94 1 1"/>
+        <feFuncG type="table" tableValues="0.12 0.24 0.42 0.62 0.76 0.88 0.98"/>
+        <feFuncB type="table" tableValues="0.04 0.08 0.16 0.32 0.49 0.66 0.88"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+</svg>
 <div class="logo">
 <img src="img/logo-smart-metalizado.png" alt="Smart GSM" style="display:block;max-width:100%;width:auto">
 </div>
@@ -677,21 +700,13 @@ h1{color:var(--pine-dark)}
 
 <main>
   <div class="catalog-heading">
-    <section class="christmas-banner" aria-labelledby="catalog-title">
-      <span class="eyebrow">Navidad en Smart GSM</span>
-      <h1 id="catalog-title">Esta Navidad, regala tecnología</h1>
-      <p>Compara celulares y tablets para encontrar el regalo ideal.</p>
-      <div class="christmas-ornaments" aria-hidden="true">
-        <span class="christmas-ornament"></span>
-        <span class="christmas-ornament"></span>
-      </div>
-    </section>
+    <section class="year-banner" aria-labelledby="catalog-title"><h1 id="catalog-title">Un nuevo año. Nuevas posibilidades.</h1><img src="img/portada-smart-2027.png" alt="Smart GSM. Descubre la tecnología que te acompañará este 2027." fetchpriority="high"></section>
     <span id="resultados" role="status"></span>
   </div>
   <section class="outlet" id="outlet" aria-labelledby="outlet-title" hidden>
     <div class="outlet-inner">
       <div class="outlet-heading">
-        <h2 id="outlet-title">Ofertas Navideñas</h2>
+        <h2 id="outlet-title">Estrena equipo este año</h2>
         <div class="outlet-controls">
           <button type="button" id="outlet-prev" aria-label="Ver ofertas anteriores" aria-controls="outlet-track">←</button>
           <button type="button" id="outlet-next" aria-label="Ver más ofertas" aria-controls="outlet-track">→</button>
@@ -6107,7 +6122,7 @@ const productos = [
 productos.sort((a, b) => a.name.localeCompare(b.name, 'es', { numeric: true, sensitivity: 'base' }));
 // El carrito busca por identificador y no depende de la posición en la lista.
 const productoPorId = new Map(productos.map(p => [p.id, p]));
-const cambio=12.10;
+const cambio=12.2;
 // 3. VENDEDORES: número internacional, sin espacios ni signo +.
 const vendedores = [
   { nombre: "Judith Guillén", numero: "59161623070" },
@@ -6153,7 +6168,7 @@ function mostrar(){
  const tarjeta=p=>{
   const featured=p.specs.filter(s=>['Memoria RAM','Almacenamiento'].includes(s[0]));
   const specs=p.specs.length?`<details class="specifications"><summary>Ver especificaciones<span class="sr-only"> de ${esc(p.name)}</span></summary><dl class="spec-list">${p.specs.map(([k,v])=>`<div class="spec-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></details>`:'<p class="spec-pending">Consulta las características con un vendedor.</p>';
-  return `<article class="card" data-id="${p.id}">${hasOffer(p)?'<span class="offer-badge">Oferta navideña</span>':''}<div class="product-image"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" data-product="${p.id}"></div><p class="product-brand">${esc(p.name.split(' ')[0])}</p><h3 class="product-name">${esc(p.name)}</h3><div class="highlights">${featured.map(([k,v])=>`<span>${k==='Memoria RAM'?'RAM':'Memoria'} ${esc(v)}</span>`).join('')}</div>${hasOffer(p)?`<p class="old-price"><span class="sr-only">Precio habitual </span><del>Bs ${money(p.price)}</del></p>`:""}<p class="price"><span class="sr-only">${hasOffer(p)?"Precio de oferta ":"Precio "}</span><small>Bs</small> ${formatBs(priceBs(p))}</p>${specs}<button class="btn" data-add="${p.id}">Agregar al pedido</button><button class="btn buy" data-buy="${p.id}">Comprar por WhatsApp</button>${['Celular','Tablet'].includes(p.tipo) ? `<label class="compare-choice"><input type="checkbox" data-compare="${p.id}" ${comparison.has(p.id)?'checked':''} ${comparison.size===2&&!comparison.has(p.id)?'disabled':''} aria-label="Comparar ${esc(p.name)}">Comparar</label>` : ''}</article>`;
+  return `<article class="card" data-id="${p.id}">${hasOffer(p)?'<span class="offer-badge">Oferta</span>':''}<div class="product-image"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" data-product="${p.id}"></div><p class="product-brand">${esc(p.name.split(' ')[0])}</p><h3 class="product-name">${esc(p.name)}</h3><div class="highlights">${featured.map(([k,v])=>`<span>${k==='Memoria RAM'?'RAM':'Memoria'} ${esc(v)}</span>`).join('')}</div>${hasOffer(p)?`<p class="old-price"><span class="sr-only">Precio habitual </span><del>Bs ${money(p.price)}</del></p>`:""}<p class="price"><span class="sr-only">${hasOffer(p)?"Precio de oferta ":"Precio "}</span><small>Bs</small> ${formatBs(priceBs(p))}</p>${specs}<button class="btn" data-add="${p.id}">Agregar al pedido</button><button class="btn buy" data-buy="${p.id}">Comprar por WhatsApp</button>${['Celular','Tablet'].includes(p.tipo) ? `<label class="compare-choice"><input type="checkbox" data-compare="${p.id}" ${comparison.has(p.id)?'checked':''} ${comparison.size===2&&!comparison.has(p.id)?'disabled':''} aria-label="Comparar ${esc(p.name)}">Comparar</label>` : ''}</article>`;
  };
  $('productos').innerHTML=(ordenar&&lista.length?`<div class="productos-marca">${lista.map(tarjeta).join('')}</div>`:Array.from(grupos,([marca,equipos],i)=>
   `<section class="grupo-marca" aria-labelledby="grupo-marca-${i}">
